@@ -123,10 +123,10 @@
 .hero .logo-container .logo,
 .hero img.logo,
 .logo-container img.logo {
-  height: 150px !important;
+  height: 100px !important;
   width: auto !important;
-  max-width: 500px !important;
-  min-width: 250px !important;
+  max-width: 300px !important;
+  min-width: 200px !important;
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;

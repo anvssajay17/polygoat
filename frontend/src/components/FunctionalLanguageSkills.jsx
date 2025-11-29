@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import Footer from './Footer'
 import './FunctionalLanguageSkills.css'
 
 const functionalCategories = [
@@ -48,6 +49,7 @@ function FunctionalLanguageSkills() {
           </button>
         ))}
       </div>
+      
     </div>
   )
 }

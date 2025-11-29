@@ -1,0 +1,14 @@
+.app-footer {
+    width: 100%;
+    padding: 15px 0;
+    background-color: transparent; /* make background transparent */
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgb(255, 255, 255);
+   
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    box-shadow: none; /* optional: remove shadow if you want fully transparent */
+  }
+  

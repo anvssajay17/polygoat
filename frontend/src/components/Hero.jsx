@@ -1,5 +1,6 @@
 import SearchBar from './SearchBar'
 import './Hero.css'
+import Footer from './Footer'
 
 function Hero() {
   return (
@@ -8,6 +9,7 @@ function Hero() {
         <img src="/logo.svg" alt="Polygoat AI" className="logo" />
       </div>
       <SearchBar />
+      <Footer/>
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import Vocabulary from './Vocabulary'
 import FunctionalLanguageSkills from './FunctionalLanguageSkills'
 import './LanguagePage.css'
+import Footer from './Footer'
 
 function LanguagePage() {
   const { language } = useParams()
@@ -39,8 +40,10 @@ function LanguagePage() {
         <div className="section-container functional-section">
           <h2 className="section-title">Functional Language Skills</h2>
           <FunctionalLanguageSkills />
+          <Footer/>
         </div>
       </div>
+    
     </div>
   )
 }

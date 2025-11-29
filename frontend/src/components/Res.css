@@ -130,3 +130,9 @@ body, html {
   text-align: center;
   color: var(--text-primary);
 }
+.loading-message {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #555;
+  text-align: center;
+}

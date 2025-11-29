@@ -1,0 +1,167 @@
+.vocabulary-container {
+  width: 100%;
+  padding: 20px 0;
+  padding-bottom: 60px;
+}
+
+.vocabulary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  padding: 24px;
+}
+
+.vocabulary-button {
+  position: relative;
+  padding: 28px 36px;
+  background: rgba(123, 179, 240, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  border-radius: 24px;
+  color: rgba(255, 255, 255, 1);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  text-align: center;
+  letter-spacing: 0.8px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), 
+               0 0 20px rgba(168, 213, 245, 0.4);
+  animation: fadeInUp 0.6s ease-out both;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+              0 0 30px rgba(123, 179, 240, 0.2);
+}
+
+.vocabulary-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.vocabulary-button:hover::before {
+  left: 100%;
+}
+
+.vocabulary-button:hover {
+  background: rgba(123, 179, 240, 0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(255, 249, 230, 0.3) inset,
+              0 0 50px rgba(168, 213, 245, 0.5),
+              0 0 80px rgba(123, 179, 240, 0.3);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 
+               0 0 30px rgba(255, 249, 230, 0.6);
+}
+
+.vocabulary-button:active {
+  transform: translateY(-2px);
+}
+
+.vocabulary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-text {
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.vocabulary-button.hovered .button-text {
+  opacity: 0.3;
+}
+
+.rain-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rain-char {
+  position: absolute;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 
+              0 0 20px rgba(168, 213, 245, 0.6);
+  animation: rainFall 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes rainFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(60px) scale(1.2);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vocabulary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    padding: 18px;
+  }
+
+  .vocabulary-button {
+    padding: 24px 28px;
+    font-size: 1.05rem;
+    min-height: 85px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vocabulary-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .vocabulary-button {
+    padding: 18px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+
+

@@ -1,0 +1,174 @@
+.search-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 600px;
+  padding: 0 20px;
+  z-index: 10;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 50px;
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(26, 58, 95, 0.25),
+              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 249, 230, 0.4);
+  box-shadow: 0 12px 40px 0 rgba(26, 58, 95, 0.35),
+              0 0 0 1px rgba(255, 249, 230, 0.1) inset,
+              0 0 30px rgba(155, 123, 184, 0.2);
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 16px;
+  padding: 8px 12px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.search-button:hover:not(:disabled) {
+  transform: scale(1.1);
+  color: rgba(255, 255, 255, 1);
+}
+
+.search-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.search-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+.error-message {
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: rgba(255, 140, 66, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 200, 150, 0.4);
+  border-radius: 12px;
+  color: rgba(255, 240, 220, 0.98);
+  font-size: 15px;
+  text-align: center;
+  animation: fadeIn 0.3s ease, shake 0.5s ease;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 200, 150, 0.4);
+  line-height: 1.6;
+  box-shadow: 0 4px 20px rgba(255, 140, 66, 0.3);
+}
+
+.matched-language {
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: rgba(123, 179, 240, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 230, 255, 0.4);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 15px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(123, 179, 240, 0.3);
+  line-height: 1.6;
+  box-shadow: 0 4px 20px rgba(123, 179, 240, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+  20%, 40%, 60%, 80% { transform: translateX(3px); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .search-container {
+    max-width: 90%;
+    padding: 0 15px;
+  }
+
+  .search-bar {
+    padding: 10px 16px;
+    border-radius: 40px;
+  }
+
+  .search-input {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .search-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-container {
+    max-width: 95%;
+  }
+
+  .search-bar {
+    padding: 8px 14px;
+  }
+
+  .search-input {
+    font-size: 14px;
+  }
+}
+

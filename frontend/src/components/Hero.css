@@ -1,0 +1,191 @@
+.hero {
+  width: 100%;
+  height: 100vh;
+  min-width: 0;
+  min-height: 100vh;
+  max-width: 100vw;
+  background-image: url('/bgup.png');
+  background-size: 105% 105%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  will-change: transform;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.05) 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Smooth subtle animation - using transform instead of background-size for better performance */
+@keyframes subtleFloat {
+  0% {
+    transform: translateZ(0) scale(1);
+  }
+  50% {
+    transform: translateZ(0) scale(1.02);
+  }
+  100% {
+    transform: translateZ(0) scale(1);
+  }
+}
+
+/* Parallax effect on scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    animation: subtleFloat 30s ease-in-out infinite;
+  }
+}
+
+/* Enhanced sharpness for desktop screens */
+@media (min-width: 1024px) {
+  .hero {
+    background-size: 106% 106%;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    filter: contrast(1.08) brightness(1.03) saturate(1.05);
+    -webkit-filter: contrast(1.08) brightness(1.03) saturate(1.05);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hero {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: auto;
+    background-size: cover;
+  }
+}
+
+/* Logo container at top */
+.hero .logo-container {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: logoFadeIn 0.6s ease-out;
+  width: 100%;
+}
+
+/* Target the img element with logo class - medium size */
+.hero .logo,
+.hero .logo-container img,
+.hero .logo-container .logo,
+.hero img.logo,
+.logo-container img.logo {
+  height: 150px !important;
+  width: auto !important;
+  max-width: 500px !important;
+  min-width: 250px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4))
+          drop-shadow(0 0 30px rgba(255, 255, 255, 0.3)) !important;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  mix-blend-mode: normal;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.hero .logo:hover,
+.hero .logo-container img:hover {
+  transform: scale(1.05) !important;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4))
+          drop-shadow(0 0 30px rgba(255, 255, 255, 0.3)) !important;
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Responsive logo sizing */
+@media (max-width: 768px) {
+  .hero .logo-container {
+    top: 20px;
+  }
+  
+  .hero .logo,
+  .hero .logo-container img,
+  .hero .logo-container .logo,
+  .hero img.logo,
+  .logo-container img.logo {
+    height: 120px !important;
+    max-width: 400px !important;
+    min-width: 200px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero .logo-container {
+    top: 15px;
+  }
+  
+  .hero .logo,
+  .hero .logo-container img,
+  .hero .logo-container .logo,
+  .hero img.logo,
+  .logo-container img.logo {
+    height: 100px !important;
+    max-width: 350px !important;
+    min-width: 180px !important;
+  }
+}

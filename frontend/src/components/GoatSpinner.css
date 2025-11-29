@@ -1,0 +1,97 @@
+.goat-spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  animation: fadeIn 0.3s ease;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.goat-spinner {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Classic sleek triangle spinner - no square artifacts */
+.triangle-spinner {
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 32px solid #9b7bb8;
+  border-top: 0 solid transparent;
+  animation: spinStop 2s ease-in-out infinite, colorPulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 249, 230, 0.7))
+          drop-shadow(0 0 20px rgba(155, 123, 184, 0.5))
+          drop-shadow(0 0 28px rgba(74, 144, 226, 0.4));
+  position: relative;
+  transform-origin: center center;
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure no square artifacts */
+.triangle-spinner::before,
+.triangle-spinner::after {
+  display: none;
+}
+
+/* Spin, stop for 1 second, repeat */
+@keyframes spinStop {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(360deg);
+  }
+  50.1%, 100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Color pulse animation - cycles through theme colors */
+@keyframes colorPulse {
+  0%, 100% {
+    border-bottom-color: #9b7bb8;
+    filter: drop-shadow(0 0 12px rgba(255, 249, 230, 0.7))
+            drop-shadow(0 0 20px rgba(155, 123, 184, 0.5))
+            drop-shadow(0 0 28px rgba(74, 144, 226, 0.4));
+  }
+  33% {
+    border-bottom-color: #ffb366;
+    filter: drop-shadow(0 0 16px rgba(255, 179, 102, 0.7))
+            drop-shadow(0 0 24px rgba(255, 249, 230, 0.5))
+            drop-shadow(0 0 32px rgba(155, 123, 184, 0.4));
+  }
+  66% {
+    border-bottom-color: #4a90e2;
+    filter: drop-shadow(0 0 16px rgba(74, 144, 226, 0.7))
+            drop-shadow(0 0 24px rgba(123, 179, 240, 0.5))
+            drop-shadow(0 0 32px rgba(168, 213, 245, 0.4));
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

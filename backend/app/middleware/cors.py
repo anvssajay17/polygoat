@@ -24,14 +24,18 @@ def setup_cors(app: FastAPI) -> None:
             "http://127.0.0.1:3000",
             "http://127.0.0.1:3001",
         ]
-        # Also include configured origins
+        # Include configured origins from settings
         allow_origins.extend(settings.cors_origins_list)
-        # Remove duplicates while preserving order
+        # Remove duplicates
         seen = set()
         allow_origins = [x for x in allow_origins if not (x in seen or seen.add(x))]
     else:
-        allow_origins = settings.cors_origins_list
+        # Production: include Render frontend URL
+        allow_origins = settings.cors_origins_list + [
+            "https://polygoat.onrender.com"
+        ]
     
+    # Add middleware with final allow_origins
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allow_origins,
@@ -39,5 +43,3 @@ def setup_cors(app: FastAPI) -> None:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-
-

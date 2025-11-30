@@ -1,0 +1,12 @@
+services:
+  backend:
+    image: polygoatai-copy-backend
+    container_name: fastapi_backend
+    ports:
+      - "8000:8000"   # Host port : Container port
+
+  frontend:
+    image: polygoatai-copy-frontend
+    container_name: react_frontend
+    ports:
+      - "3000:80"     # Host port 3000 -> container port 80
